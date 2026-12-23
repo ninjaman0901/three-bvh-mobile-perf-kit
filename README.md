@@ -32,6 +32,24 @@ function frame(now) {
 requestAnimationFrame(frame);
 ```
 
+## Scenery & InstancedMesh Budgets (`v0.2.0`)
+
+```js
+import {
+  groundVegetationStride,
+  decorativeInstanceBudget,
+  computeDirtyInstanceRange,
+} from "three-bvh-mobile-perf-kit/scenery";
+
+const stride = groundVegetationStride("medium", isMobile); // 6 on mobile, 3 on desktop
+const { count, range } = decorativeInstanceBudget({ mobile: isMobile, quality: "high" });
+const dirty = computeDirtyInstanceRange(appliedSlots, desiredSlots);
+if (dirty) {
+  instancedMesh.instanceMatrix.addUpdateRange(dirty.start * 16, dirty.count * 16);
+  instancedMesh.instanceMatrix.needsUpdate = true;
+}
+```
+
 ## Tests
 
 ```bash
