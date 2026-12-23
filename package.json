@@ -1,0 +1,30 @@
+{
+  "name": "three-bvh-mobile-perf-kit",
+  "version": "0.1.0",
+  "description": "Zero-dependency adaptive mobile WebGL / Three.js render budget scheduler: pixel-ratio capping, phase-locked 30Hz/60Hz cadence, hysteretic frame-time tiering, and shadow refresh throttling.",
+  "type": "module",
+  "license": "MIT",
+  "main": "src/mobileRenderBudget.mjs",
+  "types": "src/mobileRenderBudget.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/mobileRenderBudget.d.ts",
+      "default": "./src/mobileRenderBudget.mjs"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "threejs",
+    "webgl",
+    "mobile",
+    "performance",
+    "render-budget",
+    "lod",
+    "shadow"
+  ]
+}
